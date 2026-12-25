@@ -1,0 +1,221 @@
+{
+  "source": {
+    "pageTitle": "OrangeHRM User Login: Authentication Requirements and Acceptance Criteria",
+    "pageId": "393217",
+    "pageUrl": "https://riteshshaw05.atlassian.net/wiki/spaces/~7120208092dc9ace004003a00be3f04ede0e9e/pages/393217/OrangeHRM+User+Login+Authentication+Requirements+and+Acceptance+Criteria",
+    "status": "current"
+  },
+  "storyDetails": {
+    "storyId": "US-001",
+    "storyTitle": "OrangeHRM User Login",
+    "application": "OrangeHRM Demo",
+    "module": "Authentication",
+    "priority": "High",
+    "storyPoints": 3,
+    "status": "To Do",
+    "applicationUrl": "https://opensource-demo.orangehrmlive.com/"
+  },
+  "userStory": {
+    "asA": "registered OrangeHRM user",
+    "iWantTo": "log in using my username and password",
+    "soThat": "I can securely access the dashboard and perform authorized HR activities"
+  },
+  "description": "The OrangeHRM application should provide a login page that allows registered users to authenticate using valid credentials. The application should validate mandatory fields, display appropriate error messages for invalid credentials, and redirect authenticated users to the dashboard.",
+  "preconditions": [
+    "The OrangeHRM application is accessible.",
+    "The user has an active account.",
+    "The user is logged out of the application."
+  ],
+  "functionalRequirements": [
+    {
+      "id": "FR-001",
+      "description": "The login page shall display a Username field."
+    },
+    {
+      "id": "FR-002",
+      "description": "The login page shall display a Password field."
+    },
+    {
+      "id": "FR-003",
+      "description": "The login page shall display a Login button."
+    },
+    {
+      "id": "FR-004",
+      "description": "The login page shall display a Forgot your password? link."
+    },
+    {
+      "id": "FR-005",
+      "description": "The application shall validate mandatory fields."
+    },
+    {
+      "id": "FR-006",
+      "description": "The application shall authenticate valid credentials."
+    },
+    {
+      "id": "FR-007",
+      "description": "The application shall display appropriate error messages for invalid credentials."
+    },
+    {
+      "id": "FR-008",
+      "description": "The application shall redirect authenticated users to the dashboard."
+    },
+    {
+      "id": "FR-009",
+      "description": "The password field shall mask entered characters."
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "title": "Successful Login",
+      "given": "the user is on the OrangeHRM login page",
+      "when": "the user enters a valid username and password",
+      "and": "clicks the Login button",
+      "then": "the user should be redirected to the dashboard",
+      "andThen": "the Dashboard heading should be displayed"
+    },
+    {
+      "id": "AC-002",
+      "title": "Invalid Username",
+      "given": "the user is on the OrangeHRM login page",
+      "when": "the user enters an invalid username and a valid password",
+      "and": "clicks the Login button",
+      "then": "the application should display the error message \"Invalid credentials\"",
+      "andThen": "the user should remain on the login page"
+    },
+    {
+      "id": "AC-003",
+      "title": "Invalid Password",
+      "given": "the user is on the OrangeHRM login page",
+      "when": "the user enters a valid username and an invalid password",
+      "and": "clicks the Login button",
+      "then": "the application should display the error message \"Invalid credentials\"",
+      "andThen": "the user should remain on the login page"
+    },
+    {
+      "id": "AC-004",
+      "title": "Empty Username",
+      "given": "the user is on the OrangeHRM login page",
+      "when": "the user leaves the username field blank",
+      "and": "enters a valid password and clicks the Login button",
+      "then": "the application should display the validation message \"Required\" below the username field"
+    },
+    {
+      "id": "AC-005",
+      "title": "Empty Password",
+      "given": "the user is on the OrangeHRM login page",
+      "when": "the user enters a valid username",
+      "and": "leaves the password field blank and clicks the Login button",
+      "then": "the application should display the validation message \"Required\" below the password field"
+    },
+    {
+      "id": "AC-006",
+      "title": "Empty Username and Password",
+      "given": "the user is on the OrangeHRM login page",
+      "when": "the user leaves both fields blank",
+      "and": "clicks the Login button",
+      "then": "the application should display the validation message \"Required\" below both fields",
+      "andThen": "the user should remain on the login page"
+    },
+    {
+      "id": "AC-007",
+      "title": "Password Masking",
+      "given": "the user is on the OrangeHRM login page",
+      "when": "the user enters characters in the password field",
+      "then": "the entered characters should be masked"
+    },
+    {
+      "id": "AC-008",
+      "title": "Forgot Password Navigation",
+      "given": "the user is on the OrangeHRM login page",
+      "when": "the user clicks the \"Forgot your password?\" link",
+      "then": "the application should redirect the user to the Reset Password page"
+    },
+    {
+      "id": "AC-009",
+      "title": "Login Using Enter Key",
+      "given": "the user is on the OrangeHRM login page",
+      "when": "the user enters valid credentials",
+      "and": "presses the Enter key from the password field",
+      "then": "the user should be successfully authenticated",
+      "andThen": "redirected to the dashboard"
+    },
+    {
+      "id": "AC-010",
+      "title": "Unauthorized Dashboard Access",
+      "given": "the user is not authenticated",
+      "when": "the user attempts to access the dashboard URL directly",
+      "then": "the application should redirect the user to the login page",
+      "andThen": "prevent access to protected information"
+    }
+  ],
+  "testData": [
+    {
+      "scenario": "Valid credentials",
+      "username": "Admin",
+      "password": "admin123",
+      "expectedResult": "Successful login"
+    },
+    {
+      "scenario": "Invalid username",
+      "username": "InvalidUser",
+      "password": "admin123",
+      "expectedResult": "Invalid credentials"
+    },
+    {
+      "scenario": "Invalid password",
+      "username": "Admin",
+      "password": "WrongPassword",
+      "expectedResult": "Invalid credentials"
+    },
+    {
+      "scenario": "Both credentials invalid",
+      "username": "InvalidUser",
+      "password": "WrongPassword",
+      "expectedResult": "Invalid credentials"
+    },
+    {
+      "scenario": "Empty username",
+      "username": "Blank",
+      "password": "admin123",
+      "expectedResult": "Required"
+    },
+    {
+      "scenario": "Empty password",
+      "username": "Admin",
+      "password": "Blank",
+      "expectedResult": "Required"
+    },
+    {
+      "scenario": "Both fields empty",
+      "username": "Blank",
+      "password": "Blank",
+      "expectedResult": "Required for both fields"
+    }
+  ],
+  "businessRules": [
+    "Both username and password are mandatory.",
+    "Passwords must be case-sensitive.",
+    "Only authenticated users can access the dashboard.",
+    "Authentication failures must not reveal which credential is incorrect.",
+    "Passwords must not be displayed in plain text during entry."
+  ],
+  "outOfScope": [
+    "User registration.",
+    "Password reset functionality beyond navigation.",
+    "Multi-factor authentication.",
+    "Role-based access management.",
+    "Account creation and deletion."
+  ],
+  "definitionOfDone": [
+    "All functional requirements are implemented.",
+    "All acceptance criteria are satisfied.",
+    "Positive, negative and boundary test scenarios are executed.",
+    "Mandatory field validations are verified.",
+    "Error messages are verified.",
+    "Authentication and unauthorized access scenarios are validated.",
+    "No critical or high-severity defects remain open.",
+    "Test execution evidence is documented.",
+    "QA sign-off is completed."
+  ]
+}
