@@ -17,3 +17,10 @@ https://playwright.dev/docs/getting-started-mcp
 automation given manual test case usng playwright mcp.
 playwright-automation-agent
 
+1st time push
+git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+ git remote set-url origin https://github.com/RitsAutomationScripts/qa-agent.git
+ git push -u origin main
