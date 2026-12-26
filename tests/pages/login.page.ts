@@ -9,8 +9,8 @@ export class LoginPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.username = page.getByRole('textbox', { name: 'Username' });
-    this.password = page.getByRole('textbox', { name: 'Password' });
+    this.username = page.getByPlaceholder('Username');
+    this.password = page.getByPlaceholder('Password');
     this.loginButton = page.getByRole('button', { name: 'Login' });
     this.forgotPasswordControl = page.getByText('Forgot your password?', { exact: true });
   }
