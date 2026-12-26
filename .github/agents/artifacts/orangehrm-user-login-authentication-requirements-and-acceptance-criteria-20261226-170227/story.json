@@ -1,0 +1,56 @@
+{
+  "title": "OrangeHRM User Login: Authentication Requirements and Acceptance Criteria",
+  "source": "https://riteshshaw05.atlassian.net/wiki/spaces/~7120208092dc9ace004003a00be3f04ede0e9e/pages/393217/OrangeHRM+User+Login+Authentication+Requirements+and+Acceptance+Criteria",
+  "acceptanceCriteria": [
+    {
+      "id": "AC-001",
+      "title": "Successful Login",
+      "criteria": "Valid username/password, Login click, redirect to dashboard and display Dashboard."
+    },
+    {
+      "id": "AC-002",
+      "title": "Invalid Username",
+      "criteria": "Invalid username, display Invalid credentials and remain on login page."
+    },
+    {
+      "id": "AC-003",
+      "title": "Invalid Password",
+      "criteria": "Invalid password, display Invalid credentials and remain on login page."
+    },
+    {
+      "id": "AC-004",
+      "title": "Empty Username",
+      "criteria": "Display Required below username field."
+    },
+    {
+      "id": "AC-005",
+      "title": "Empty Password",
+      "criteria": "Display Required below password field."
+    },
+    {
+      "id": "AC-006",
+      "title": "Empty Username and Password",
+      "criteria": "Display Required below both fields and remain on login page."
+    },
+    {
+      "id": "AC-007",
+      "title": "Password Masking",
+      "criteria": "Entered password characters are masked."
+    },
+    {
+      "id": "AC-008",
+      "title": "Forgot Password Navigation",
+      "criteria": "Forgot your password? redirects to Reset Password page."
+    },
+    {
+      "id": "AC-009",
+      "title": "Login Using Enter Key",
+      "criteria": "Enter in password field authenticates valid users and redirects."
+    },
+    {
+      "id": "AC-010",
+      "title": "Unauthorized Dashboard Access",
+      "criteria": "Unauthenticated dashboard access redirects to login and prevents protected information access."
+    }
+  ]
+}
